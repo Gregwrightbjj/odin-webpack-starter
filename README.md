@@ -1,6 +1,6 @@
 # Odin Webpack Starter
 
-A reusable browser project with Webpack, ESLint, and Prettier configured. The sample page shows **Odin Webpack Starter** and **JavaScript is running.** on a white card with a blue background. Use it to check that the HTML, JavaScript, and CSS are connected before replacing the sample with your own app.
+A reusable browser project with Webpack, ESLint, and Prettier configured. The sample page shows **Odin Webpack Starter** and **JavaScript is running.** on a white card against a dark navy background. Use it to check that the HTML, JavaScript, and CSS are connected before replacing the sample with your own app.
 
 ## Quick navigation
 
@@ -62,7 +62,7 @@ Expect four script names and a file named `dist/index.html`. The file confirms t
 npm run dev
 ```
 
-Open the address Webpack prints, usually [http://localhost:8080/](http://localhost:8080/). Look for the title, **JavaScript is running.**, and the blue background. Those are your checks that HTML loaded, the script ran, and the CSS was applied. Saving a source file triggers an update. Use **Ctrl+C** in the terminal running Webpack when you want to stop it.
+Open the address Webpack prints, usually [http://localhost:8080/](http://localhost:8080/). Look for the title, **JavaScript is running.**, and the dark navy background. Those are your checks that HTML loaded, the script ran, and the CSS was applied. Saving a source file triggers an update. Use **Ctrl+C** in the terminal running Webpack when you want to stop it.
 
 ## Live reload in WSL
 
@@ -146,7 +146,7 @@ To see the production files locally, use a second WSL terminal and run:
 python3 -m http.server --bind 127.0.0.1 --directory dist 8000
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and look for the same title, JavaScript message, and blue background. Press **Ctrl+C** to stop the server.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and look for the same title, JavaScript message, and dark navy background. Press **Ctrl+C** to stop the server.
 
 ## Know what goes where
 
