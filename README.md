@@ -6,6 +6,7 @@ A reusable browser project with Webpack, ESLint, and Prettier configured. The sa
 
 - [Create a project from this template](#create-a-project-from-this-template)
 - [Run the local preview](#run-the-local-preview)
+- [Live reload in WSL](#live-reload-in-wsl)
 - [Check JavaScript with ESLint](#check-javascript-with-eslint)
 - [Run Prettier](#run-prettier)
 - [Build the production files](#build-the-production-files)
@@ -62,6 +63,39 @@ npm run dev
 ```
 
 Open the address Webpack prints, usually [http://localhost:8080/](http://localhost:8080/). Look for the title, **JavaScript is running.**, and the blue background. Those are your checks that HTML loaded, the script ran, and the CSS was applied. Saving a source file triggers an update. Use **Ctrl+C** in the terminal running Webpack when you want to stop it.
+
+## Live reload in WSL
+
+If refreshing still shows the old page, check whether Webpack compiles again after a save. WSL can miss file-change notifications for projects on the Windows drive under `/mnt/c`. Polling checks for saved changes every second. The settings are in [`webpack.config.js`](webpack.config.js). `watchOptions.poll` sets the one-second interval in development, `ignored` skips installed packages, and `devServer.watchFiles` watches the HTML for browser reloads.
+
+Here’s the config to look for beneath `devtool` in the object Webpack reads. New repos created from the updated template already have it. In an older clone with the same config structure, add `watchOptions` above the existing `devServer` block.
+
+```javascript
+    // Check source edits every 1000 milliseconds in development.
+    watchOptions: {
+        poll: mode === "development" ? 1000 : false,
+        ignored: /node_modules/,
+    },
+
+    // Watch the source HTML for the browser reload signal.
+    devServer: {
+        watchFiles: ["./src/index.html"],
+    },
+```
+
+After updating the config, stop the running server once with **Ctrl+C**. Then start it again in Ubuntu WSL.
+
+```bash
+# Enter this project's repository.
+cd /mnt/c/Users/lilti/Full_Stack/repos/odin-webpack-starter
+
+# Start the development preview with polling enabled.
+npm run dev
+```
+
+Open the address Webpack prints. Change the `Odin Webpack Starter` heading in `src/index.html` and save. Look for a successful rebuild in the terminal and the new heading in Chrome. Restore the original heading and save again. If the terminal compiled and manual refresh shows the edit, check the browser’s reload connection separately.
+
+**Red overlay on every reload?** If the trace starts with `chrome-extension://…/injectScript.js`, test the same URL in Incognito with the extension off. In your regular window, open `chrome://extensions/`, enable **Developer mode**, and match the ID in the stack trace to the extension’s card. Temporarily switch that extension off and retest. [Chrome extension settings](https://support.google.com/chrome/answer/2664769) · [Exact config, one-session test, and troubleshooting](https://github.com/Gregwrightbjj/Full_Stack/blob/main/JAVASCRIPT_CHEAT_SHEET.md#fix-stale-webpack-previews-and-live-reload-in-wsl)
 
 ## Check JavaScript with ESLint
 
