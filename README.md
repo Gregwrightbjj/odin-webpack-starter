@@ -15,25 +15,44 @@ A reusable browser project with Webpack, ESLint, and Prettier configured. The sa
 ## Create a project from this template
 
 1. On this GitHub repository, choose **Use this template → Create a new repository**. Give your app its own repo name.
-2. In the new repo, open **Code → SSH** and copy its clone URL. Clone that URL in Ubuntu WSL, then enter the new project folder.
-3. Run the setup below in the folder containing `package.json`. If you already have a clone, start here.
+2. In the new repo, open **Code → SSH** and copy its clone URL.
+3. Use the commands below in Ubuntu WSL. This example uses `odin-weather-app`. For a different app, use its SSH URL and folder name. If you already cloned it, skip the clone command and enter the existing folder.
 
 ```bash
-# Check the project folder and GitHub destination before installing anything.
+# Go to the folder that holds your Odin project repositories.
+cd /mnt/c/Users/lilti/Full_Stack/repos
+
+# Download the new project from GitHub over SSH.
+git clone git@github.com:Gregwrightbjj/odin-weather-app.git
+
+# Enter the new project so npm will read its package.json.
+cd odin-weather-app
+
+# Confirm the path ends in /repos/odin-weather-app.
 pwd
+
+# Confirm fetch and push both point to the new project's GitHub repo.
 git remote -v
 
 # Check the Node version in this WSL terminal.
 node --version
 
-# Install the exact tools listed in package-lock.json into node_modules/.
+# Confirm package.json defines the four shortcuts before running them.
+npm pkg get scripts.dev scripts.build scripts.lint scripts.format:check
+
+# Install the exact tool versions listed in package-lock.json into node_modules/.
 npm ci
 
-# Read back the four shortcuts that came with the template.
-npm pkg get scripts.dev scripts.build scripts.lint scripts.format:check
+# Build the starter and list the generated homepage if the build succeeds.
+npm run build && ls -l -- dist/index.html
+
+# Open the project folder in VS Code so Explorer shows its files.
+code .
 ```
 
 For the tool versions in this lockfile, use **Node v22.15.0 or newer within Node 22**, or **Node v24 or newer**. The template provides the npm commands, config files, and sample page. `npm ci` downloads the packages those commands run. When sharing changes to dependencies, commit the updated `package.json` and `package-lock.json` together. [GitHub template repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository) · [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
+
+Expect four script names and a file named `dist/index.html`. The file confirms that Webpack wrote a production homepage. Next, open the preview to confirm the page also works in the browser before editing `src/`.
 
 ## Run the local preview
 
