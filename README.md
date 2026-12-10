@@ -58,7 +58,8 @@ Expect four script names and a file named `dist/index.html`. The file confirms t
 ## Run the local preview
 
 ```bash
-# Start the Webpack development server. Keep this terminal open while editing.
+# Start the server and open the URL it prints. Expect a white card on navy
+# with the title Odin Webpack Starter and the text JavaScript is running.
 npm run dev
 ```
 
@@ -120,8 +121,10 @@ npx prettier src/index.js --write
 # Or format all supported source files under src/, including HTML, JS, and CSS.
 npx prettier src/ --write
 
-# Read the edits before committing, then verify the source passes.
+# Review the changed source lines before you commit. A clean diff is quiet.
 git diff -- src/
+
+# Check formatting again. Expect all matched files to use Prettier code style.
 npm run format:check
 ```
 
