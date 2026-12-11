@@ -4,6 +4,12 @@ A reusable browser project with Webpack, ESLint, and Prettier configured. The sa
 
 See the [captured starter preview in Full_Stack](https://github.com/Gregwrightbjj/Full_Stack/blob/main/README.md#reusable-starter). Compare the title, the navy background with its white card, and the message the script writes after it loads.
 
+## Starter preview
+
+![White starter card on a dark navy background with JavaScript is running displayed](docs/screenshots/webpack-starter-browser.png)
+
+**How to read it.** The heading comes from HTML, the card and background come from CSS, and **JavaScript is running.** appears when the script loads.
+
 ## Quick navigation
 
 - [Create a project from this template](#create-a-project-from-this-template)
