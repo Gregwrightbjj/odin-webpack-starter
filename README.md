@@ -2,6 +2,8 @@
 
 A reusable browser project with Webpack, ESLint, and Prettier configured. The sample page shows **Odin Webpack Starter** and **JavaScript is running.** on a white card against a dark navy background. Use it to check that the HTML, JavaScript, and CSS are connected before replacing the sample with your own app.
 
+See the [captured starter preview in Full_Stack](https://github.com/Gregwrightbjj/Full_Stack/blob/main/README.md#reusable-starter). Compare the title, the navy background with its white card, and the message the script writes after it loads.
+
 ## Quick navigation
 
 - [Create a project from this template](#create-a-project-from-this-template)
