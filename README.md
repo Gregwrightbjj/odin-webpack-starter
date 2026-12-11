@@ -6,12 +6,17 @@ See the [captured starter preview in Full_Stack](https://github.com/Gregwrightbj
 
 ## Starter preview
 
-![White starter card on a dark navy background with JavaScript is running displayed](docs/screenshots/webpack-starter-browser.png)
+| Script unavailable | Script loaded |
+| --- | --- |
+| ![Webpack starter card showing Waiting for JavaScript](docs/screenshots/webpack-starter-broken-browser.png) | ![Same starter card showing JavaScript is running](docs/screenshots/webpack-starter-browser.png) |
 
-**How to read it.** The heading comes from HTML, the card and background come from CSS, and **JavaScript is running.** appears when the script loads.
+**How to read it.** Compare the line under the heading. The heading comes from HTML and the card and background come from CSS. **Waiting for JavaScript…** is the original HTML text. **JavaScript is running.** appears once the script finds the status paragraph and changes it.
+
+The left capture deliberately makes the built script, `index.mjs`, return **404** while the built HTML and CSS still load. If you see that message unexpectedly, open **F12 → Console** and **Network**, refresh, and check for the first script error or failed request. In your source, the script tag in `src/index.html` points to `./index.js`. In the production preview, Webpack rewrites that tag and the server needs to serve all the files from `dist/` together. If the script loads successfully, check for a runtime error and confirm that the script and the paragraph use the same `status` ID.
 
 ## Quick navigation
 
+- [Starter preview](#starter-preview)
 - [Create a project from this template](#create-a-project-from-this-template)
 - [Run the local preview](#run-the-local-preview)
 - [Live reload in WSL](#live-reload-in-wsl)
