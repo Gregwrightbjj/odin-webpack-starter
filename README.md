@@ -4,6 +4,8 @@ A reusable browser project with Webpack, ESLint, and Prettier configured. The sa
 
 See the [captured starter preview in Full_Stack](https://github.com/Gregwrightbjj/Full_Stack/blob/main/README.md#reusable-starter). Compare the title, the navy background with its white card, and the message the script writes after it loads.
 
+For the full fresh-clone sequence, including how to check the copied npm scripts and confirm the production build created `dist/index.html`, see the [Webpack starter setup walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/GIT_CHEAT_SHEET.md#reuse-a-webpack-starter-with-a-github-template).
+
 ## Starter preview
 
 | Script unavailable | Script loaded |
