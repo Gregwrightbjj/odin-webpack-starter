@@ -28,6 +28,8 @@ The left capture deliberately makes the built script, `index.mjs`, return **404*
 
 ## Create a project from this template
 
+Use this template for a new Webpack browser project, such as [Project 12 · Weather App](https://github.com/Gregwrightbjj/odin-weather-app). A plain GitHub repo fits terminal scripts such as Recursion, and a small Jest setup fits Testing Practice. [Setup choices for the Odin projects](https://github.com/Gregwrightbjj/Full_Stack/blob/main/README.md#reusable-starter)
+
 1. On this GitHub repository, choose **Use this template → Create a new repository**. Give your app its own repo name.
 2. In the new repo, open **Code → SSH** and copy its clone URL.
 3. Use the commands below in Ubuntu WSL. This example uses `odin-weather-app`. For a different app, use its SSH URL and folder name. If you already cloned it, skip the clone command and enter the existing folder.
