@@ -166,6 +166,8 @@ python3 -m http.server --bind 127.0.0.1 --directory dist 8000
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and look for the same title, JavaScript message, and dark navy background. Press **Ctrl+C** to stop the server.
 
+**What you just did.** You built a browser-ready copy of the starter. Webpack read the project files and wrote `dist/index.html` with its built assets. That file is the entry page for the version you can publish.
+
 ## Know what goes where
 
 | File or folder              | What it does                                                                               |
@@ -182,11 +184,21 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and look for the same titl
 
 ## Troubleshooting
 
-| What you see                                                       | What to check                                                                                                               |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| **Missing script**                                                 | Run `pwd` and `npm pkg get scripts`. npm looks up the command in the current project’s `package.json`.                      |
-| A tool command is missing after cloning                            | Run `npm ci` from the new project's root and check its output for errors.                                                   |
-| Prettier lists files                                               | Use `npx prettier src/ --write` to format them, review `git diff -- src/`, and rerun the check.                             |
-| The page says **Waiting for JavaScript…**                          | Check the browser Console and Webpack terminal. The script tag should point to `./index.js` from `src/index.html`.          |
-| The title and JavaScript message show, but the page has no styling | Check that `src/index.js` imports `./styles.css` and that the file is saved beside it.                                      |
-| `dist/index.html` is missing                                       | Run `npm run build` and read the first build error. The dev preview can work before any files have been written to `dist/`. |
+| What you see | What it means | What to check first |
+| --- | --- | --- |
+| The terminal says `Missing script: "dev"` or `"build"`. | npm could not find that shortcut in the current project's `package.json`. Webpack never started. | Check the terminal folder and the saved shortcuts using the commands below. |
+| The terminal finds the shortcut, then says it can't find Webpack. | npm found the instructions, but the tool those instructions call may be missing from this clone. | From the project root, use the install step under **Create a project from this template** to restore the packages from the lockfile. |
+| The page shows **Waiting for JavaScript…**, or the deployed app is blank. | The HTML may have loaded while its JavaScript failed to load or run. | In Chrome, open **F12 → Network** and refresh. Look for the app's script, such as `index.mjs` in the production build. A `404` means the server couldn't find it at that address. If it loaded, check **Console** for the first error from the app. |
+| The title and JavaScript message show, but the styling is missing. | The page and script ran. The stylesheet may be missing from the build or the server. | Check that `src/index.js` imports `./styles.css` and that the file is saved beside it. In a deployed build, look for the CSS request in **Network**. |
+| `dist/index.html` is missing. | The preview server can show a page without writing a production build to disk. | Run the steps under **Build the production files**. Read the first error if the build fails. |
+| Prettier lists files. | Those files differ from the project's formatting rules. | Follow **Run Prettier** to format them and rerun the check. |
+
+**How to read it.** Start with where the symptom appears. A missing shortcut is a terminal problem. A `404` for the built script is a browser request problem. On GitHub Pages, click the failed request to see the exact URL the browser asked for, then compare it with the files in the published branch. The built HTML and its script and stylesheet need to be published together.
+
+```bash
+# Show where npm is looking. Expect the path to end in your project's folder.
+pwd
+
+# Show the saved shortcuts. Expect dev and build inside the scripts object.
+npm pkg get scripts
+```
