@@ -68,6 +68,8 @@ npm run build && ls -l -- dist/index.html
 code .
 ```
 
+**What these commands do.** Git downloads the repository and its history into `odin-weather-app`. The folder changes put the following project commands inside the clone. VS Code opens the named files or folder for editing. npm installs the versions recorded in the lockfile into node_modules. npm prints the project’s saved script definitions so you can check the setup. Webpack builds the browser-ready files in dist and the file listing checks that dist/index.html exists. The version command prints what this terminal is actually running. Git shows the configured remote address for this checkout.
+
 For the tool versions in this lockfile, use **Node v22.15.0 or newer within Node 22**, or **Node v24 or newer**. The template provides the npm commands, config files, and sample page. `npm ci` downloads the packages those commands run. When sharing changes to dependencies, commit the updated `package.json` and `package-lock.json` together. [GitHub template repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository) · [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
 
 Expect four script names and a file named `dist/index.html`. The file confirms that Webpack wrote a production homepage. Next, open the preview to confirm the page also works in the browser before editing `src/`.
@@ -79,6 +81,8 @@ Expect four script names and a file named `dist/index.html`. The file confirms t
 # with the title Odin Webpack Starter and the text JavaScript is running.
 npm run dev
 ```
+
+**What these commands do.** Webpack starts the local development preview.
 
 Open the address Webpack prints, usually [http://localhost:8080/](http://localhost:8080/). Look for the title, **JavaScript is running.**, and the dark navy background. Those are your checks that HTML loaded, the script ran, and the CSS was applied. Saving a source file triggers an update. Use **Ctrl+C** in the terminal running Webpack when you want to stop it.
 
@@ -101,6 +105,8 @@ Here’s the config to look for beneath `devtool` in the object Webpack reads. N
     },
 ```
 
+**What this code does.** Webpack polls for changed files once per second during development when the mode check is true. Restarting the preview makes it read the updated configuration.
+
 After updating the config, stop the running server once with **Ctrl+C**. Then start it again in Ubuntu WSL.
 
 ```bash
@@ -110,6 +116,8 @@ cd /mnt/c/Users/lilti/Full_Stack/repos/odin-webpack-starter
 # Start the development preview with polling enabled.
 npm run dev
 ```
+
+**What these commands do.** The shell changes the working folder to `/mnt/c/Users/lilti/Full_Stack/repos/odin-webpack-starter`. Webpack starts the local development preview.
 
 Open the address Webpack prints. Change the `Odin Webpack Starter` heading in `src/index.html` and save. Look for a successful rebuild in the terminal and the new heading in Chrome. Restore the original heading and save again. If the terminal compiled and manual refresh shows the edit, check the browser’s reload connection separately.
 
@@ -121,6 +129,8 @@ Open the address Webpack prints. Change the `Odin Webpack Starter` heading in `s
 # Check JavaScript under src/ using the rules in eslint.config.js.
 npm run lint
 ```
+
+**What these commands do.** ESLint checks the JavaScript and reports the file and line for any rule violations.
 
 Success may be quiet after npm prints `eslint src/`. If you see a report, look at the filename, line, and rule name. For example, misspelling a variable can trigger `no-undef`. The config tells ESLint that the JavaScript in `src/` runs in a browser, where names such as `document` are already available. The VS Code ESLint extension is optional and can show the project's lint reports in the editor. [ESLint CLI](https://eslint.org/docs/latest/use/command-line-interface)
 
@@ -145,6 +155,8 @@ git diff -- src/
 npm run format:check
 ```
 
+**What these commands do.** Prettier checks the formatting and lists files that need changes. Prettier rewrites the named files in the project’s formatting style. Git shows the requested file changes so you can inspect them before saving a commit.
+
 Choose the one-file or whole-folder command based on what you want to fix. A failed check lists the files Prettier would change. A passing check prints that all matched files use Prettier code style. Prettier can clean up a messy line while leaving a misspelled variable in place. Use `npm run lint` for the JavaScript rule check.
 
 **Run Prettier inside VS Code.** In your **WSL: Ubuntu** window, open **View → Extensions**, search for `@id:esbenp.prettier-vscode`, and install **Prettier - Code formatter** if needed. With a source file open, use **Ctrl+Shift+P → Format Document With… → Prettier**. Save, and run `npm run format:check` in the terminal to check all of `src/`. The extension gives you the editor command. The project already has its own package version and config for the shared terminal check. [Prettier CLI](https://prettier.io/docs/cli) · [Prettier editor integration](https://prettier.io/docs/editors)
@@ -157,6 +169,8 @@ Choose the one-file or whole-folder command based on what you want to fix. A fai
 npm run build && ls -l dist/index.html
 ```
 
+**What these commands do.** Webpack builds the browser-ready files in dist and the file listing checks that dist/index.html exists.
+
 Development preview output can stay in memory. The build writes actual files you can serve or publish. Edit the source in `src/`, then build again to update `dist/`.
 
 To see the production files locally, use a second WSL terminal and run:
@@ -165,6 +179,8 @@ To see the production files locally, use a second WSL terminal and run:
 # Serve only the built folder on local port 8000. Requires Python 3.
 python3 -m http.server --bind 127.0.0.1 --directory dist 8000
 ```
+
+**What these commands do.** Python serves the built files in dist on localhost port 8000 while the terminal process runs.
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and look for the same title, JavaScript message, and dark navy background. Press **Ctrl+C** to stop the server.
 
@@ -183,6 +199,8 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and look for the same titl
 | `package.json`              | Lists the dev dependencies and names the npm shortcuts.                                    |
 | `package-lock.json`         | Records the exact package versions npm should restore.                                     |
 | `node_modules/` and `dist/` | Hold installed packages and generated files. Git ignores these folders.                    |
+
+**Follow one example.** If the terminal says `Missing script: "dev"`, npm stopped while looking for the shortcut in `package.json`. If Chrome shows the starter title and **Waiting for JavaScript…**, the browser has already opened the HTML. Start with the terminal's project folder in the first case. Open **Network** and look for the script request in the second.
 
 ## Troubleshooting
 
@@ -204,3 +222,5 @@ pwd
 # Show the saved shortcuts. Expect dev and build inside the scripts object.
 npm pkg get scripts
 ```
+
+**What these commands do.** npm prints the project’s saved script definitions so you can check the setup. The printed path confirms which folder the following commands use.
