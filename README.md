@@ -224,3 +224,7 @@ npm pkg get scripts
 ```
 
 **What these commands do.** npm prints the project’s saved script definitions so you can check the setup. The printed path confirms which folder the following commands use.
+
+## What you just did
+
+You copied a working browser-project setup and verified each tool’s job. The development server shows the starter page while you edit, the production build writes `dist/index.html`, and ESLint and Prettier check the saved files. Those checks give you a known starting point before you add project code.
